@@ -9,3 +9,9 @@ ansible_key.pub
 .env.*
 sonar-token
 '@ | Set-Content .gitignore
+# Arquivos temporarios Python
+__pycache__/
+*.py[cod]
+
+# Diretorio de deploy local
+deploy/

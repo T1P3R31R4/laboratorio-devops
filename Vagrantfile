@@ -4,6 +4,9 @@ Vagrant.configure("2") do |config|
   config.vm.define "controller" do |controller|
 
     controller.vm.hostname = "controller"
+
+    controller.vm.synced_folder "src", "/home/vagrant/ci-project/src"
+    controller.vm.synced_folder "tests", "/home/vagrant/ci-project/tests"
     controller.vm.network "private_network", ip: "192.168.56.20"
     controller.vm.network "forwarded_port", guest: 9000, host: 9000, host_ip: "127.0.0.1"
     controller.vm.network "forwarded_port", guest: 8080, host: 8080, host_ip: "127.0.0.1"
