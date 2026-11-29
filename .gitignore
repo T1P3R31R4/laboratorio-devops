@@ -1,0 +1,11 @@
+@'
+.vagrant/
+keys/
+*.pem
+*.key
+ansible_key
+ansible_key.pub
+.env
+.env.*
+sonar-token
+'@ | Set-Content .gitignore

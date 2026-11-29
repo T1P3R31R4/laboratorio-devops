@@ -1,0 +1,30 @@
+---
+- name: Configurar servidor gerenciado
+  hosts: servidores
+  become: true
+
+  tasks:
+    - name: Instalar Chrony
+      ansible.builtin.dnf:
+        name: chrony
+        state: present
+
+    - name: Ativar servico Chrony
+      ansible.builtin.systemd:
+        name: chronyd
+        state: started
+        enabled: true
+
+    - name: Criar diretorio da aplicacao
+      ansible.builtin.file:
+        path: /opt/devops-lab
+        state: directory
+        mode: '0755'
+
+    - name: Criar arquivo de identificacao
+      ansible.builtin.copy:
+        dest: /opt/devops-lab/status.txt
+        content: |
+          Servidor configurado via Ansible.
+          Ambiente de laboratorio DevOps.
+        mode: '0644'
